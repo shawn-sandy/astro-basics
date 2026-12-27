@@ -5,9 +5,12 @@ updated: 2026-12-26
 repo: shawn-sandy/astro-basics
 priority: Medium
 difficulty: Medium
+issue: https://github.com/shawn-sandy/astro-basics/issues/394
 ---
 
 # Implementation brief: update Astro to 7.5.3
+
+**Issue:** [#394](https://github.com/shawn-sandy/astro-basics/issues/394)
 
 **Goal:** Move astro-basics from Astro 7.1.6 to 7.5.3, the latest on npm, with the packages that must move with it, so the education site starts on a current base. Building that site is not part of this.
 
