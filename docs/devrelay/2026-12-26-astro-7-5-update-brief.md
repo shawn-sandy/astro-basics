@@ -50,11 +50,11 @@ After merge:
 - [ ] `npm ci` succeeds, and `npm ls astro @astrojs/mdx @astrojs/starlight` shows the versions above with no invalid peers.
 - [ ] `npm run build` passes with `ASTRO_ADAPTER` set to `netlify`, `node` and `vercel`.
 - [ ] Unit tests and type-check show no failures or errors beyond a baseline recorded on the base commit first.
-- [ ] `npm run test:e2e` passes, including the auth fail-closed spec, with no new failures against the baseline.
+- [ ] With no Clerk keys, `npm run test:e2e -- astro-v7-upgrade auth-fail-closed --project=chromium` (CI's gate) passes, and the full `npm run test:e2e` shows no new failures against a baseline recorded the same way.
 - [ ] On the dev server, `/`, `/blog`, one post, `/guide/` and a component guide page render in light and dark with no new console errors and no visible style change from screenshots taken before the upgrade.
 - [ ] The pull request lists the `npm outdated` output taken after the upgrade, and none of those packages were changed to clear it.
 
-**Verification:** Run the built site with the node adapter, go from the home page to a blog post, then through the guide on a narrow screen using its menu and theme switch, then open `/dashboard` signed out and confirm it redirects.
+**Verification:** Run the built site with the node adapter, go from the home page to a blog post, then through the guide on a narrow screen using its menu and theme switch, then open `/dashboard` signed out: with Clerk keys set it redirects to sign-in, and without them it shows the 503 setup notice.
 
 **Delivery:** One pull request into `primary` with the before and after test counts and the remaining outdated packages. No merge or production deploy without approval.
 
